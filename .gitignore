@@ -1,0 +1,52 @@
+# Bağımlılıklar
+node_modules/
+.pnp
+.pnp.*
+
+# Build çıktıları
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Test / coverage
+coverage/
+*.lcov
+
+# Ortam değişkenleri ve secret'lar
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Loglar
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Cache
+.turbo/
+.vercel/
+.cache/
+.parcel-cache/
+
+# Geçici / runtime dosyalar
+uploads/
+tmp/
+*.pid
+*.seed
+
+# OS / editör
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp

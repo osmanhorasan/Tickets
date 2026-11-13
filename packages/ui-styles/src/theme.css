@@ -1,0 +1,178 @@
+/*
+ * @tickets/ui-styles — "Kadife & Altın" (Velvet & Gold) teması.
+ *
+ * Kimlik: tiyatro perdesi bordosu + spot ışığı altını + sıcak krem/espresso
+ * nötrleri. Light modda bordo ağırlıklı, dark modda altın öne çıkar.
+ * Tüm apps/* aynı kimliği paylaşır:
+ *   @import "tailwindcss";
+ *   @import "@tickets/ui-styles/theme.css";
+ */
+
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.625rem;
+
+  /* Light — krem zemin, kadife primary */
+  --background: #fbf7f1;
+  --foreground: #221a15;
+  --card: #fffdf9;
+  --card-foreground: #221a15;
+  --popover: #fffdf9;
+  --popover-foreground: #221a15;
+  --primary: #70263b;
+  --primary-foreground: #fbf7f1;
+  --secondary: #efe6da;
+  --secondary-foreground: #3a2e24;
+  --muted: #f1eae0;
+  --muted-foreground: #7a6c5e;
+  --accent: #f3e7d3;
+  --accent-foreground: #221a15;
+  --destructive: #b84a32;
+  --destructive-foreground: #fbf7f1;
+  --border: #e7dccb;
+  --input: #e7dccb;
+  --ring: #70263b;
+}
+
+.dark {
+  /* Dark — espresso zemin, şampanya altını primary */
+  --background: #1b1410;
+  --foreground: #f4ebe0;
+  --card: #241b15;
+  --card-foreground: #f4ebe0;
+  --popover: #241b15;
+  --popover-foreground: #f4ebe0;
+  --primary: #d4a94e;
+  --primary-foreground: #241a0f;
+  --secondary: #33271e;
+  --secondary-foreground: #f0e6d8;
+  --muted: #2e241c;
+  --muted-foreground: #a89885;
+  --accent: #33271e;
+  --accent-foreground: #f0e6d8;
+  --destructive: #d06048;
+  --destructive-foreground: #fbf7f1;
+  --border: #3a2d21;
+  --input: #3a2d21;
+  --ring: #d4a94e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Geriye dönük uyumluluk: surface token'ları shadcn'a eşlenir */
+  --color-surface: var(--card);
+  --color-surface-muted: var(--muted);
+  --color-border-muted: var(--border);
+}
+
+@theme {
+  /*
+   * Marka paletleri — mood board'lardan türetilen özgün kimlik.
+   * wine: ana marka (kadife perde) — primary ile aynı aile
+   * gold: vurgu (spot ışığı) — dark primary ile aynı aile
+   * petrol / terra: kategori ve kampanya vurguları
+   * espresso: metin ve zemin için sıcak koyu tonlar
+   */
+  --color-wine-50: #fbf3f5;
+  --color-wine-100: #f6e2e7;
+  --color-wine-200: #edc4cf;
+  --color-wine-300: #df9aab;
+  --color-wine-400: #cc6b84;
+  --color-wine-500: #b04a63;
+  --color-wine-600: #94334f;
+  --color-wine-700: #70263b;
+  --color-wine-800: #5a2130;
+  --color-wine-900: #451c27;
+  --color-wine-950: #2b0f16;
+
+  --color-gold-50: #fbf6ea;
+  --color-gold-100: #f6eacc;
+  --color-gold-200: #eeda9b;
+  --color-gold-300: #e8cd84;
+  --color-gold-400: #ddb85e;
+  --color-gold-500: #d4a94e;
+  --color-gold-600: #b8912f;
+  --color-gold-700: #84661f;
+  --color-gold-800: #5e4817;
+  --color-gold-900: #3a2c0e;
+  --color-gold-950: #241a0f;
+
+  --color-petrol-50: #effaf9;
+  --color-petrol-100: #d7f0ee;
+  --color-petrol-200: #b0e0de;
+  --color-petrol-300: #7dc7c5;
+  --color-petrol-400: #4da6a4;
+  --color-petrol-500: #2e8a89;
+  --color-petrol-600: #1f5c5c;
+  --color-petrol-700: #1c4e4f;
+  --color-petrol-800: #17403f;
+  --color-petrol-900: #153435;
+  --color-petrol-950: #0c2123;
+
+  --color-terra-50: #faf4f0;
+  --color-terra-100: #f3e4d9;
+  --color-terra-200: #e6c5b0;
+  --color-terra-300: #d69f7d;
+  --color-terra-400: #c67b52;
+  --color-terra-500: #b85c38;
+  --color-terra-600: #a34a2e;
+  --color-terra-700: #853c27;
+  --color-terra-800: #6d3424;
+  --color-terra-900: #582c20;
+  --color-terra-950: #301410;
+
+  /* Sıcak nötrler — kahve/kâğıt tonları */
+  --color-espresso-50: #f7f3ee;
+  --color-espresso-100: #eee5d9;
+  --color-espresso-200: #ddcbb5;
+  --color-espresso-300: #c7ac8d;
+  --color-espresso-400: #b08f6b;
+  --color-espresso-500: #a07d59;
+  --color-espresso-600: #8a664d;
+  --color-espresso-700: #6f5140;
+  --color-espresso-800: #5d4539;
+  --color-espresso-900: #4d3b31;
+  --color-espresso-950: #1b1410;
+
+  /* Durum renkleri — palet sıcaklığına uygun */
+  --color-success-500: #3e7c4f;
+  --color-warning-500: #b87a28;
+  --color-danger-500: #b3402a;
+  --color-info-500: #1f5c5c;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
