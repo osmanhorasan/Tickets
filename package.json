@@ -5,5 +5,22 @@
   "workspaces": [
     "apps/*",
     "packages/*"
-  ]
+  ],
+  "scripts": {
+    "dev": "npm run dev -w web",
+    "dev:web": "npm run dev -w web",
+    "dev:api": "npm run dev -w @tickets/api",
+    "dev:all": "concurrently -n web,api -c auto \"npm:dev:web\" \"npm:dev:api\"",
+    "build": "npm run build --workspaces --if-present",
+    "start": "npm run start -w web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "ui:add": "cd apps/web && npx shadcn@latest add"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }
