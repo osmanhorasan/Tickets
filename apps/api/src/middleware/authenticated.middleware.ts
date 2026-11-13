@@ -1,8 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
-import jwt from 'jsonwebtoken';
 import token from '../utils/token';
 import prisma from '../utils/prisma';
-import Token from '../utils/interfaces/token.interface';
 import HttpException from '../utils/exceptions/http.exception';
 
 async function authenticatedMiddleware(
@@ -18,13 +16,7 @@ async function authenticatedMiddleware(
 
     const accessToken = bearer.split('Bearer ')[1].trim();
     try {
-        const payload: Token | jwt.JsonWebTokenError = await token.verifyToken(
-            accessToken
-        );
-
-        if (payload instanceof jwt.JsonWebTokenError) {
-            return next(new HttpException(401, 'Unauthorised'));
-        }
+        const payload = await token.verifyToken(accessToken);
 
         const user = await prisma.user.findUnique({
             where: { id: payload.id },
@@ -45,7 +37,7 @@ async function authenticatedMiddleware(
         req.user = user;
 
         return next();
-    } catch (error) {
+    } catch {
         return next(new HttpException(401, 'Unauthorised'));
     }
 }

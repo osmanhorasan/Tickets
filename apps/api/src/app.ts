@@ -6,6 +6,8 @@ import helmet from 'helmet';
 import { rateLimit } from 'express-rate-limit';
 import Controller from './utils/interfaces/controller.interface';
 import ErrorMiddleware from './middleware/error.middleware';
+import { defineResource } from './core/crud-router';
+import { registry } from './core/registry';
 
 class App {
     public express: Application;
@@ -29,7 +31,6 @@ class App {
         );
         this.express.use(morgan('dev'));
         this.express.use(express.json());
-        this.express.use(express.urlencoded({ extended: false }));
         this.express.use(compression());
 
         // Auth uçları brute force'a karşı sınırlı
@@ -50,6 +51,11 @@ class App {
     private initialiseControllers(controllers: Controller[]): void {
         controllers.forEach((controller: Controller) => {
             this.express.use('/api', controller.router);
+        });
+
+        // Generic CRUD engine — registry'deki her kaynak /api/<path> altında
+        registry.forEach((config) => {
+            this.express.use(`/api/${config.path}`, defineResource(config));
         });
     }
 

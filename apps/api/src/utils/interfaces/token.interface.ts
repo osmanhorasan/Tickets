@@ -1,6 +1,8 @@
 interface Token {
     id: string;
-    expiresIn: number;
+    role: string;
+    iat?: number;
+    exp?: number;
 }
 
 export default Token;

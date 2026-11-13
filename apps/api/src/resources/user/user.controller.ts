@@ -1,7 +1,7 @@
 import { Router, Request, Response, NextFunction } from 'express';
 import Controller from '../../utils/interfaces/controller.interface';
 import HttpException from '../../utils/exceptions/http.exception';
-import validationMiddleware from '../../middleware/validation.middleware';
+import { validateBody } from '../../middleware/authorize.middleware';
 import validate from './user.validation';
 import UserService from './user.service';
 import authenticated from '../../middleware/authenticated.middleware';
@@ -18,12 +18,12 @@ class UserController implements Controller {
     private initialiseRoutes(): void {
         this.router.post(
             `${this.path}/register`,
-            validationMiddleware(validate.register),
+            validateBody(validate.register),
             this.register
         );
         this.router.post(
             `${this.path}/login`,
-            validationMiddleware(validate.login),
+            validateBody(validate.login),
             this.login
         );
         this.router.get(`${this.path}`, authenticated, this.getUser);

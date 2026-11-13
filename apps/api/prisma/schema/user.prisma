@@ -6,4 +6,5 @@ model User {
   role      String   @default("BUYER")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  posts     Post[]
 }

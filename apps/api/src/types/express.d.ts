@@ -1,4 +1,4 @@
-import { SafeUser } from '../../resources/user/user.interface';
+import { SafeUser } from '../resources/user/user.interface';
 
 declare global {
     namespace Express {

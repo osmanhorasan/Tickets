@@ -38,6 +38,7 @@ pnpm-debug.log*
 # Geçici / runtime dosyalar
 uploads/
 tmp/
+.pgdata/
 *.pid
 *.seed
 

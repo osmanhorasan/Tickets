@@ -1,17 +1,18 @@
-import Joi from 'joi';
+import { z } from 'zod';
 
-const register = Joi.object({
-    name: Joi.string().max(30).required(),
+const register = z
+    .object({
+        name: z.string().max(30),
+        email: z.string().email(),
+        password: z.string().min(6),
+    })
+    .strict();
 
-    email: Joi.string().email().required(),
-
-    password: Joi.string().min(6).required(),
-});
-
-const login = Joi.object({
-    email: Joi.string().required(),
-
-    password: Joi.string().required(),
-});
+const login = z
+    .object({
+        email: z.string().email(),
+        password: z.string(),
+    })
+    .strict();
 
 export default { register, login };

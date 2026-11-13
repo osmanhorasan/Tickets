@@ -15,8 +15,7 @@ packages/
 
 ## API (apps/api)
 
-Express + TypeScript + Prisma (PostgreSQL) + JWT auth. Resource kalıbı:
-`resources/<ad>/{controller,service,validation,interface}.ts`
+Express + TypeScript + Prisma (PostgreSQL) + JWT auth + **generic CRUD engine**.
 
 ```bash
 cp apps/api/.env.example apps/api/.env   # DATABASE_URL, JWT_SECRET doldur
@@ -26,8 +25,37 @@ npm run dev:api                          # http://localhost:3001
 npm run dev:all                          # web + api birlikte
 ```
 
-Endpoint'ler: `GET /api/health`, `POST /api/users/register`,
-`POST /api/users/login`, `GET /api/users` (JWT), `POST /api/posts`.
+## Generic CRUD engine
+
+`src/core/` altındaki engine, `registry.ts`'teki her kaynak için 5 endpoint
+üretir — dosya açmaya gerek yok:
+
+| Metot | Endpoint | Not |
+|---|---|---|
+| GET | `/api/<kaynak>` | `?page&limit&sort=-createdAt&q=&<filtre>=` |
+| GET | `/api/<kaynak>/:id` | tekil kayıt |
+| POST | `/api/<kaynak>` | zod validation (Prisma şemasından otomatik) |
+| PUT / PATCH | `/api/<kaynak>/:id` | tam / kısmi güncelleme |
+| DELETE | `/api/<kaynak>/:id` | `deletedAt` set eder (soft) |
+
+**Yeni kaynak eklemek:** 1) `prisma/schema/<model>.prisma` dosyası + `npm run db:push`,
+2) `src/core/registry.ts`'e config bloğu. Hepsi bu.
+
+```ts
+{
+  model: 'venue', path: 'venues',
+  ops: { list: true, get: true, create: true, update: 'both', delete: 'soft' },
+  auth: { read: 'public', write: ['ORGANIZER', 'ADMIN'] },
+  ownerField: 'organizerId',          // satır-seviyesi sahiplik
+  publicFields: ['id', 'name', 'city'],
+  searchable: ['name', 'city'],
+}
+```
+
+Kurallar: `auth` rol matrisi, `ownerField` sahiplik (non-ADMIN sadece
+kendininki), `publicFields` allowlist, P2002→409 / P2025→404 otomatik.
+Özel iş akışları (checkout, payment, checkin) `resources/` altında elle yazılır.
+
 Prisma şeması: `apps/api/prisma/schema/` (model başına bir `.prisma` dosyası)
 
 ## Kurulum
